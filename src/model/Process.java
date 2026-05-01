@@ -1,20 +1,17 @@
 package model;
 
-public class Process {
-    private int pid;
-    private int arrivalTime;
-    private int burstTime;
-    private int remainingTime;
+import java.io.Serializable;
 
-    private int completionTime;
-    private int turnaroundTime;
-    private int waitingTime;
+public class Process implements Serializable {
 
-    public Process(int pid, int arrivalTime, int burstTime) {
+    private int pid, arrivalTime, burstTime, remainingTime;
+    private int completionTime, turnaroundTime, waitingTime;
+
+    public Process(int pid, int at, int bt) {
         this.pid = pid;
-        this.arrivalTime = arrivalTime;
-        this.burstTime = burstTime;
-        this.remainingTime = burstTime;
+        this.arrivalTime = at;
+        this.burstTime = bt;
+        this.remainingTime = bt;
     }
 
     public int getPid() { return pid; }
@@ -22,18 +19,17 @@ public class Process {
     public int getBurstTime() { return burstTime; }
     public int getRemainingTime() { return remainingTime; }
 
-    public void setRemainingTime(int rt) { this.remainingTime = rt; }
+    public void setRemainingTime(int r) { remainingTime = r; }
 
     public int getCompletionTime() { return completionTime; }
-    public void setCompletionTime(int ct) { this.completionTime = ct; }
+    public void setCompletionTime(int c) { completionTime = c; }
 
     public int getTurnaroundTime() { return turnaroundTime; }
-    public void setTurnaroundTime(int tat) { this.turnaroundTime = tat; }
+    public void setTurnaroundTime(int t) { turnaroundTime = t; }
 
     public int getWaitingTime() { return waitingTime; }
-    public void setWaitingTime(int wt) { this.waitingTime = wt; }
+    public void setWaitingTime(int w) { waitingTime = w; }
 
-    @Override
     public String toString() {
         return "P" + pid + " (AT=" + arrivalTime + ", BT=" + burstTime + ")";
     }
